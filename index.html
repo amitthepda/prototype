@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kid's Quest - Educational Game</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎮 Kid's Quest</h1>
+            <div class="score-board">
+                <div class="score-item">
+                    <span class="label">Score:</span>
+                    <span class="value" id="score">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="label">Level:</span>
+                    <span class="value" id="level">1</span>
+                </div>
+                <div class="score-item">
+                    <span class="label">Streak:</span>
+                    <span class="value" id="streak">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Area -->
+        <div class="game-area">
+            <!-- Start Screen -->
+            <div id="startScreen" class="screen active">
+                <div class="start-content">
+                    <h2>Welcome to Kid's Quest!</h2>
+                    <p>Answer questions, earn rewards, and climb the leaderboard! 🏆</p>
+                    <div class="difficulty-selection">
+                        <h3>Choose Your Level:</h3>
+                        <button class="difficulty-btn" data-difficulty="easy">
+                            <span class="emoji">🌟</span>
+                            <span>Easy (Class 3-4)</span>
+                        </button>
+                        <button class="difficulty-btn" data-difficulty="medium">
+                            <span class="emoji">⭐</span>
+                            <span>Medium (Class 5-8)</span>
+                        </button>
+                        <button class="difficulty-btn" data-difficulty="hard">
+                            <span class="emoji">💫</span>
+                            <span>Hard (Class 9-12)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task Screen -->
+            <div id="taskScreen" class="screen">
+                <div class="task-content">
+                    <div class="question-box">
+                        <p class="question-number">Question <span id="questionNum">1</span>/10</p>
+                        <p class="question" id="question"></p>
+                    </div>
+                    <div class="options-container" id="optionsContainer"></div>
+                    <div class="timer-bar">
+                        <div class="timer-fill" id="timerFill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result Screen -->
+            <div id="resultScreen" class="screen">
+                <div class="result-content">
+                    <div class="result-icon" id="resultIcon"></div>
+                    <h2 id="resultTitle">Correct!</h2>
+                    <p id="resultMessage"></p>
+                    <div class="reward-info">
+                        <p>Points Earned: <span id="pointsEarned">0</span></p>
+                        <div id="bonusReward" class="bonus-reward" style="display:none;">
+                            <p>🎉 Bonus: Speed Reward!</p>
+                        </div>
+                    </div>
+                    <button class="btn-primary" id="nextBtn">Next Question →</button>
+                </div>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="gameOverScreen" class="screen">
+                <div class="game-over-content">
+                    <h2>🏆 Level Complete!</h2>
+                    <div class="stats">
+                        <p>Final Score: <span id="finalScore">0</span></p>
+                        <p>Questions Correct: <span id="correctCount">0</span>/10</p>
+                        <p>Accuracy: <span id="accuracy">0</span>%</p>
+                    </div>
+                    <div class="medals" id="medalsContainer"></div>
+                    <div class="button-group">
+                        <button class="btn-primary" id="playAgainBtn">Play Again 🔄</button>
+                        <button class="btn-secondary" id="changeLevel">Change Level 📊</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Particle Container -->
+        <div id="particleContainer" class="particle-container"></div>
+    </div>
+
+    <script src="js/tasks.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
